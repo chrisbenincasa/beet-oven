@@ -6,3 +6,13 @@ data/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Claude Code - ignore everything except settings and plans
+.claude/**
+!.claude/settings.json
+!.claude/plans/
+
+# Specify
+.specify/extensions/.cache/
+.specify/extensions/.backup/
+.specify/extensions/*/local-config.yml

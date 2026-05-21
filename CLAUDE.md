@@ -111,3 +111,8 @@ music-mcp/
 - Tools return JSON, not formatted text
 - Rate limit external API calls (especially MusicBrainz: 1 req/sec)
 - Log sync/enrichment progress to stdout
+
+<!-- SPECKIT START -->
+For additional context about technologies to be used, project structure,
+shell commands, and other important information, read the current plan
+<!-- SPECKIT END -->
