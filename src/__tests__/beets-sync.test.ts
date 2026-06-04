@@ -1,10 +1,10 @@
+import { existsSync, mkdirSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import Database from 'better-sqlite3';
 import { count, eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
-import { existsSync, mkdirSync, unlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import pino from 'pino';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BeetsLibrarySource } from '../adapters/library/beets.js';
@@ -46,8 +46,17 @@ function seedBeetsDb(db: Database.Database) {
 			label, catalognum, disctotal, comp, mb_albumid, mb_albumartistid, mb_releasegroupid, added)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`).run(
-		1, 'Kid A', 'Radiohead', 'Radiohead', 'Electronic', 2000, 2000,
-		'Parlophone', 'CDKIDA1', 1, 0,
+		1,
+		'Kid A',
+		'Radiohead',
+		'Radiohead',
+		'Electronic',
+		2000,
+		2000,
+		'Parlophone',
+		'CDKIDA1',
+		1,
+		0,
 		'b1f35418-f598-38d5-893a-cee31b37b3c6',
 		'a74b1b7f-71a5-4011-9441-d0b5e4122711',
 		'fbc9da5c-0717-3f3c-98b4-d72e8e0e8b9b',
@@ -59,8 +68,17 @@ function seedBeetsDb(db: Database.Database) {
 			label, catalognum, disctotal, comp, mb_albumid, mb_albumartistid, mb_releasegroupid, added)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 	`).run(
-		2, 'Selected Ambient Works 85-92', 'Aphex Twin', 'Aphex Twin', 'Electronic', 1992, 1992,
-		'Apollo', 'AMB3922LP', 1, 0,
+		2,
+		'Selected Ambient Works 85-92',
+		'Aphex Twin',
+		'Aphex Twin',
+		'Electronic',
+		1992,
+		1992,
+		'Apollo',
+		'AMB3922LP',
+		1,
+		0,
 		'dc8b2e2b-5ae3-39e2-804e-2c05c1f2e4f2',
 		'f22942a1-6f70-4f48-866e-238cb2308fbd',
 		'50c5c006-93ae-3e10-9e02-5e99a7a6e271',
@@ -75,8 +93,21 @@ function seedBeetsDb(db: Database.Database) {
 	`);
 
 	insertItem.run(
-		1, 'Everything In Its Right Place', 'Radiohead', 'Radiohead', 'Kid A', 1,
-		'Electronic', 1, 1, 250.5, 'FLAC', 1033000, 44100, 2, 45000000,
+		1,
+		'Everything In Its Right Place',
+		'Radiohead',
+		'Radiohead',
+		'Kid A',
+		1,
+		'Electronic',
+		1,
+		1,
+		250.5,
+		'FLAC',
+		1033000,
+		44100,
+		2,
+		45000000,
 		'/music/radiohead/kid_a/01.flac',
 		'e33bd5e2-aaa3-4b06-be6a-7bd2bf7a7d3c',
 		'a74b1b7f-71a5-4011-9441-d0b5e4122711',
@@ -85,8 +116,21 @@ function seedBeetsDb(db: Database.Database) {
 	);
 
 	insertItem.run(
-		2, 'Kid A', 'Radiohead', 'Radiohead', 'Kid A', 1,
-		'Electronic', 2, 1, 281.2, 'FLAC', 1033000, 44100, 2, 48000000,
+		2,
+		'Kid A',
+		'Radiohead',
+		'Radiohead',
+		'Kid A',
+		1,
+		'Electronic',
+		2,
+		1,
+		281.2,
+		'FLAC',
+		1033000,
+		44100,
+		2,
+		48000000,
 		'/music/radiohead/kid_a/02.flac',
 		'f1e8c1a7-4b5d-4a9e-9f7c-3b2d1e5a8c6f',
 		'a74b1b7f-71a5-4011-9441-d0b5e4122711',
@@ -95,8 +139,21 @@ function seedBeetsDb(db: Database.Database) {
 	);
 
 	insertItem.run(
-		3, 'Xtal', 'Aphex Twin', 'Aphex Twin', 'Selected Ambient Works 85-92', 2,
-		'Electronic', 1, 1, 296.0, 'FLAC', 950000, 44100, 2, 42000000,
+		3,
+		'Xtal',
+		'Aphex Twin',
+		'Aphex Twin',
+		'Selected Ambient Works 85-92',
+		2,
+		'Electronic',
+		1,
+		1,
+		296.0,
+		'FLAC',
+		950000,
+		44100,
+		2,
+		42000000,
 		'/music/aphex_twin/saw85-92/01.flac',
 		'a1b2c3d4-5e6f-7890-abcd-ef1234567890',
 		'f22942a1-6f70-4f48-866e-238cb2308fbd',
@@ -143,10 +200,7 @@ describe('BeetsLibrarySource', () => {
 		const [artistCount] = appDb.select({ count: count() }).from(schema.knownArtists).all();
 		expect(artistCount?.count).toBe(2); // Radiohead, Aphex Twin
 
-		const [libraryArtistCount] = appDb
-			.select({ count: count() })
-			.from(schema.libraryArtists)
-			.all();
+		const [libraryArtistCount] = appDb.select({ count: count() }).from(schema.libraryArtists).all();
 		expect(libraryArtistCount?.count).toBe(2);
 
 		const [albumCount] = appDb.select({ count: count() }).from(schema.albums).all();
@@ -172,11 +226,7 @@ describe('BeetsLibrarySource', () => {
 
 		expect(radiohead?.mbid).toBe('a74b1b7f-71a5-4011-9441-d0b5e4122711');
 
-		const [kidA] = appDb
-			.select()
-			.from(schema.albums)
-			.where(eq(schema.albums.title, 'Kid A'))
-			.all();
+		const [kidA] = appDb.select().from(schema.albums).where(eq(schema.albums.title, 'Kid A')).all();
 
 		expect(kidA?.releaseGroupMbid).toBe('fbc9da5c-0717-3f3c-98b4-d72e8e0e8b9b');
 		expect(kidA?.releaseMbid).toBe('b1f35418-f598-38d5-893a-cee31b37b3c6');

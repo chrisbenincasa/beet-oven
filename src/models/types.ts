@@ -74,3 +74,39 @@ export interface LibraryStats {
 	topGenres: { genre: string; count: number }[];
 	decadeDistribution: Record<string, number>;
 }
+
+// --- Tautulli / Listening Types ---
+
+export interface TautulliHistoryItem {
+	date: number;
+	duration: number;
+	media_type: string;
+	rating_key: number;
+	parent_rating_key: number;
+	grandparent_rating_key: number;
+	title: string;
+	parent_title: string;
+	grandparent_title: string;
+	guid: string;
+	percent_complete: number;
+}
+
+export interface TautulliMetadata {
+	rating_key: string;
+	title: string;
+	guids: string[];
+}
+
+export interface MbidCacheEntry {
+	recordingMbid: string | null;
+	artistMbid: string | null;
+	trackId: number | null;
+}
+
+export interface ListeningSyncResult {
+	source: string;
+	playsImported: number;
+	matchedToLibrary: number;
+	unmatched: number;
+	durationMs: number;
+}
