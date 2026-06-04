@@ -1,6 +1,7 @@
 import type { Logger } from 'pino';
 import type { Config } from '../config.js';
 import { BeetsLibrarySource } from './library/beets.js';
+import { TautulliListeningSource } from './listening/tautulli.js';
 import type { EnrichmentSource, LibrarySource, ListeningSource } from './types.js';
 
 export function createLibrarySource(config: Config, logger: Logger): LibrarySource {
@@ -16,13 +17,12 @@ export function createLibrarySource(config: Config, logger: Logger): LibrarySour
 	}
 }
 
-export function createListeningSource(config: Config): ListeningSource | undefined {
+export function createListeningSource(config: Config, logger: Logger): ListeningSource | undefined {
 	if (!config.listening) return undefined;
 
 	switch (config.listening.type) {
 		case 'tautulli':
-			// TODO: Phase 2 implementation
-			throw new Error('TautulliListeningSource not yet implemented');
+			return new TautulliListeningSource(config.listening.url, config.listening.apiKey, logger);
 		default:
 			throw new Error(`Unknown listening source type: ${config.listening.type}`);
 	}

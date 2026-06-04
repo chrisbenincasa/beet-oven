@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `idx_listening_dedup` ON `listening_history` (`artist_name`,`track_title`,`played_at`);

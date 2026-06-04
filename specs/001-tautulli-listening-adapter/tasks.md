@@ -18,9 +18,9 @@
 
 **Purpose**: Schema migration and shared types needed across all user stories
 
-- [ ] T001 Add unique dedup index on `listening_history(artist_name, track_title, played_at)` in src/db/schema.ts
-- [ ] T002 [P] Add listening-related types (TautulliHistoryItem, TautulliMetadata, sync result types) in src/models/types.ts
-- [ ] T003 [P] Generate Drizzle migration for the unique dedup index in drizzle/
+- [X] T001 Add unique dedup index on `listening_history(artist_name, track_title, played_at)` in src/db/schema.ts
+- [X] T002 [P] Add listening-related types (TautulliHistoryItem, TautulliMetadata, sync result types) in src/models/types.ts
+- [X] T003 [P] Generate Drizzle migration for the unique dedup index in drizzle/
 
 ---
 
@@ -30,12 +30,12 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Implement TautulliClient (getHistory, getMetadata) with fetch-based HTTP calls in src/adapters/listening/tautulli.ts
-- [ ] T005 Implement MBID extraction logic (parse `mbid://recording/<uuid>` and `mbid://artist/<uuid>` from guids array) in src/adapters/listening/tautulli.ts
-- [ ] T006 Implement library track matching (MBID match against tracks.recording_mbid, fallback to case-insensitive artist_name + track_title) in src/adapters/listening/tautulli.ts
-- [ ] T007 Implement in-memory MBID cache (Map keyed by rating_key storing recordingMbid, artistMbid, trackId) in src/adapters/listening/tautulli.ts
-- [ ] T008 Implement TautulliListeningSource.sync() method with pagination, dedup via ON CONFLICT DO UPDATE, sync state management, and transaction wrapping in src/adapters/listening/tautulli.ts
-- [ ] T009 Update createListeningSource factory to instantiate TautulliListeningSource with logger parameter in src/adapters/factory.ts
+- [X] T004 Implement TautulliClient (getHistory, getMetadata) with fetch-based HTTP calls in src/adapters/listening/tautulli.ts
+- [X] T005 Implement MBID extraction logic (parse `mbid://recording/<uuid>` and `mbid://artist/<uuid>` from guids array) in src/adapters/listening/tautulli.ts
+- [X] T006 Implement library track matching (MBID match against tracks.recording_mbid, fallback to case-insensitive artist_name + track_title) in src/adapters/listening/tautulli.ts
+- [X] T007 Implement in-memory MBID cache (Map keyed by rating_key storing recordingMbid, artistMbid, trackId) in src/adapters/listening/tautulli.ts
+- [X] T008 Implement TautulliListeningSource.sync() method with pagination, dedup via ON CONFLICT DO UPDATE, sync state management, and transaction wrapping in src/adapters/listening/tautulli.ts
+- [X] T009 Update createListeningSource factory to instantiate TautulliListeningSource with logger parameter in src/adapters/factory.ts
 
 **Checkpoint**: Tautulli adapter is functional — can sync plays into the unified DB via direct function call
 
@@ -49,8 +49,8 @@
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implement `sync_listening` MCP tool (accepts `days` and `full` params, delegates to ListeningSource.sync(), returns structured JSON result) in src/tools/listening.ts
-- [ ] T011 [US1] Wire listening source creation and registerListeningTools into MCP server startup in src/index.ts
+- [X] T010 [US1] Implement `sync_listening` MCP tool (accepts `days` and `full` params, delegates to ListeningSource.sync(), returns structured JSON result) in src/tools/listening.ts
+- [X] T011 [US1] Wire listening source creation and registerListeningTools into MCP server startup in src/index.ts
 
 **Checkpoint**: `sync_listening` tool is callable via MCP. Full sync, incremental sync, and days-limited sync all work. Duplicate plays are upserted, not duplicated.
 
@@ -64,9 +64,9 @@
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Implement `listening_history` MCP tool with Zod input schema (artist, album, period, group_by, sort, limit, offset) in src/tools/listening.ts
-- [ ] T013 [US2] Implement ungrouped query path: filter by artist/album (LIKE + COLLATE NOCASE), period (week/month/quarter/year/all), sort by recent, paginate, derive inLibrary flag in src/tools/listening.ts
-- [ ] T014 [US2] Implement grouped query path: GROUP BY track/album/artist, COUNT + SUM aggregations, sort by most_played or recent, derive inLibrary flag in src/tools/listening.ts
+- [X] T012 [US2] Implement `listening_history` MCP tool with Zod input schema (artist, album, period, group_by, sort, limit, offset) in src/tools/listening.ts
+- [X] T013 [US2] Implement ungrouped query path: filter by artist/album (LIKE + COLLATE NOCASE), period (week/month/quarter/year/all), sort by recent, paginate, derive inLibrary flag in src/tools/listening.ts
+- [X] T014 [US2] Implement grouped query path: GROUP BY track/album/artist, COUNT + SUM aggregations, sort by most_played or recent, derive inLibrary flag in src/tools/listening.ts
 
 **Checkpoint**: `listening_history` tool returns correct results for all filter/group/sort combinations. `most_played` without `group_by` falls back to `recent`.
 
@@ -80,10 +80,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T015 [US3] Implement `artist_play_history` MCP tool with Zod input schema (artist required, period optional) in src/tools/listening.ts
-- [ ] T016 [US3] Implement artist profile aggregation: total plays, total duration, first/last played, MBID lookup from known_artists in src/tools/listening.ts
-- [ ] T017 [US3] Implement top tracks (top 10 by play count with album title) and top albums (top 10 by play count) sub-queries in src/tools/listening.ts
-- [ ] T018 [US3] Implement plays-by-month breakdown (strftime grouping, chronological sort) in src/tools/listening.ts
+- [X] T015 [US3] Implement `artist_play_history` MCP tool with Zod input schema (artist required, period optional) in src/tools/listening.ts
+- [X] T016 [US3] Implement artist profile aggregation: total plays, total duration, first/last played, MBID lookup from known_artists in src/tools/listening.ts
+- [X] T017 [US3] Implement top tracks (top 10 by play count with album title) and top albums (top 10 by play count) sub-queries in src/tools/listening.ts
+- [X] T018 [US3] Implement plays-by-month breakdown (strftime grouping, chronological sort) in src/tools/listening.ts
 
 **Checkpoint**: `artist_play_history` returns a complete profile for known artists, respects period filter, and returns empty result (not error) for unknown artists.
 
@@ -93,10 +93,10 @@
 
 **Purpose**: Validation, error handling edge cases, and end-to-end verification
 
-- [ ] T019 [P] Verify Tautulli connection error handling — unreachable server returns clear error message, does not update sync state in src/adapters/listening/tautulli.ts
-- [ ] T020 [P] Verify invalid API key handling — authentication failure returns clear error, does not update sync state in src/adapters/listening/tautulli.ts
-- [ ] T021 [P] Verify skip-and-warn behavior for plays missing required fields (track_title, artist_name) in src/adapters/listening/tautulli.ts
-- [ ] T022 Run quickstart.md validation — start server, sync listening data, query with all three tools, verify expected outputs
+- [X] T019 [P] Verify Tautulli connection error handling — unreachable server returns clear error message, does not update sync state in src/adapters/listening/tautulli.ts
+- [X] T020 [P] Verify invalid API key handling — authentication failure returns clear error, does not update sync state in src/adapters/listening/tautulli.ts
+- [X] T021 [P] Verify skip-and-warn behavior for plays missing required fields (track_title, artist_name) in src/adapters/listening/tautulli.ts
+- [X] T022 Run quickstart.md validation — start server, sync listening data, query with all three tools, verify expected outputs
 
 ---
 

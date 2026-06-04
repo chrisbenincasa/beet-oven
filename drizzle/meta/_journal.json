@@ -8,6 +8,13 @@
       "when": 1778857524220,
       "tag": "0000_pretty_gideon",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1780230127349,
+      "tag": "0001_sudden_vulture",
+      "breakpoints": true
     }
   ]
 }

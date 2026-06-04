@@ -214,6 +214,7 @@ export const listeningHistory = sqliteTable(
 		index('idx_listening_played_at').on(table.playedAt),
 		index('idx_listening_artist').on(table.artistName),
 		index('idx_listening_track').on(table.trackId),
+		uniqueIndex('idx_listening_dedup').on(table.artistName, table.trackTitle, table.playedAt),
 	],
 );
 

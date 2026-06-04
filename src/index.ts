@@ -4,10 +4,11 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import pino from 'pino';
-import { createLibrarySource } from './adapters/factory.js';
+import { createLibrarySource, createListeningSource } from './adapters/factory.js';
 import { loadConfig } from './config.js';
 import { createDatabase, migrateDatabase } from './db/database.js';
 import { registerLibraryTools } from './tools/library.js';
+import { registerListeningTools } from './tools/listening.js';
 
 const logger = pino({ name: 'music-mcp' });
 
@@ -16,10 +17,12 @@ const db = createDatabase(config.dbPath, logger);
 migrateDatabase(db, logger);
 
 const librarySource = config.library.dbPath ? createLibrarySource(config, logger) : undefined;
+const listeningSource = createListeningSource(config, logger);
 
 const mcp = new McpServer({ name: 'music-mcp', version: '0.1.0' }, { capabilities: { tools: {} } });
 
 registerLibraryTools(mcp, db, config, logger, librarySource);
+registerListeningTools(mcp, db, logger, listeningSource);
 
 const app = new Hono();
 
